@@ -1,0 +1,24 @@
+{
+  "title": "Unbounded isometric Ramsey numbers for ℓ₁",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0: Atlas.isometric_ramsey proves the full unboundedness statement by a separate finite Ramsey argument. Five modules and six standard-axiom checks. The rate, dimension estimate and comparison upper bound are on paper only.",
+  "problemSources": [
+    {
+      "label": "Annals of Mathematics 162 (2005), 643–709 · §1.1, p. 648, unnumbered question after Theorem 1.8",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p02.pdf#page=6"
+    },
+    {
+      "label": "Publication record · On metric Ramsey-type phenomena",
+      "url": "https://doi.org/10.4007/annals.2005.162.643"
+    }
+  ],
+  "scope": "[Bartal–Linial–Mendel–Naor, p. 648, after Theorem 1.8](https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p02.pdf#page=6). Every sufficiently large finite metric has an isometric ℓ₁ subset of any prescribed size. The paper gives a lower bound of order (log log log n)^(1/8); the sharp growth rate is not determined."
+}

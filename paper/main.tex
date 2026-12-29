@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ellone}{\ell_1}
+\newcommand{\dist}{\operatorname{dist}}
+\title{\bfseries Unbounded isometric Ramsey numbers for {\normalsize $\ell_1$}}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+{\let\LARGE\large\maketitle}
+\begin{abstract}
+For each $m$, every sufficiently large finite metric space contains
+$m$ points embedding isometrically into a finite-dimensional
+$\ell_1$. More precisely, the guaranteed cardinality is at least
+$c(\log\log\log n)^{1/8}$ for large $n$. We thin a sequence of separated
+scales by making differences of distance profiles monotone. The resulting
+overlap matrix can be realized exactly, one real coordinate at a time.
+A separate finite Ramsey proof of unboundedness is formalized in Lean.
+\end{abstract}
+
+\section{The endpoint}
+For $n\ge1$ and $1\le p\le\infty$ put
+\[
+ R_p(n)=\min_{|X|=n}\max\{|Y|:Y\subseteq X,\ Y\text{ embeds
+ isometrically into }\ell_p\}.
+\]
+Here the minimum ranges over all metrics. The unnumbered question
+following Theorem 1.8 of Bartal, Linial, Mendel and Naor
+\cite[p.~648]{ann} asks for bounds on this quantity.
+For $1<p<\infty$ they report $R_p(n)=3$ for $n\ge3$; for
+$p=\infty$ the distance-to-points map gives $n$. The companion paper
+\cite{dcg} discusses the four-point lower bound at $p=1$ and asks for
+determination of the function. Its upper bound for any fixed distortion
+strictly between one and two already implies $R_1(n)=O(\log n)$.
+A lower bound permitting distortion $1+\varepsilon$ does not give
+a uniform isometric guarantee by taking $\varepsilon$ to zero.
+
+\begin{theorem}\label{main}
+For all sufficiently large $n$ and absolute $c,C>0$,
+\[
+ c(\log\log\log n)^{1/8}\le R_1(n)\le C\log n .
+\]
+In particular $R_1(n)\to\infty$. For a guaranteed set of $m$ points
+in the lower bound, at most $\binom{m+1}{2}$ real coordinates suffice.
+\end{theorem}
+The contribution sought here is the lower bound. We include an elementary
+upper-bound argument for comparison. The estimates do not determine
+the optimal order or exact values.
+
+\section{Exact coordinates}
+With a root $z$ and ordered points $x_1,\ldots,x_m$, write
+\[
+ R_i=d(x_i,z),\qquad
+ G_{ij}=\tfrac12(R_i+R_j-d(x_i,x_j))\quad(i<j).
+\]
+We will also use artificial radii. A representation of $(r,g)$ means
+nonnegative vectors of coordinate sums $r_i$ with
+$\sum_a\min(v_{ia},v_{ja})=g_{ij}$. Thus their distances are
+$r_i+r_j-2g_{ij}$. For metric data we have
+$0\le G_{ij}\le\min(R_i,R_j)$ and
+\begin{equation}\label{tri}
+ G_{jk}-G_{ik}\le R_j-G_{ij}\qquad(i<j<k),
+\end{equation}
+the latter by the triangle inequality through $x_j$.
+
+\begin{lemma}\label{small}
+If $r_i\ge0$ and $0\le g_{ij}\le\min(r_i,r_j)/m$, then $(r,g)$
+has a representation in at most $\binom{m+1}2$ coordinates.
+\end{lemma}
+\begin{proof}
+For each pair assign a coordinate equal to $g_{ij}$ at its two
+endpoints and zero elsewhere. At each vertex the total spent is at most
+$(m-1)r_i/m$. Use one private coordinate per vertex for the remainder.
+\end{proof}
+In particular $m$ points with distances in $[D-t,D]$, $D\ge mt$,
+$t\ge0$, embed exactly: take $r_i=D/2$ and $g_{ij}=(D-d_{ij})/2$.
+
+\begin{lemma}\label{big}
+Suppose $R_i\ge 2R_j\ge0$ for $i<j$, the initial data satisfy
+\eqref{tri}, $0\le G_{ij}\le R_j$, and
+\begin{equation}\label{res}
+ G_{ij}\ge 2R_k \qquad(i<j<k).
+\end{equation}
+Assume $R_i\ge0$ and one of the following alternatives:
+\begin{enumerate}
+\item[(P)] $G_{ik}\ge G_{jk}$ for all $i<j<k$;
+\item[(S)] $G_{ik}\le G_{jk}$ for all $i<j<k$, and
+$G_{j l}-G_{i l}\le G_{jk}-G_{ik}$ for $i<j<k<l$.
+\end{enumerate}
+Then $(R,G)$ has a representation in at most $m$ coordinates.
+\end{lemma}
+\begin{proof}
+Delete points from the right. For the remaining prefix write $r,g$
+for the residual data and $e$ for the sum of the \emph{original}
+radii of deleted points. Initially $(r,g,e)=(R,G,0)$.
+Maintain
+\[
+ e\le R_i,\quad R_i-e\le r_i\le R_i,\quad
+ 0\le g_{ij}\le r_j,\quad g_{ij}\ge 2R_k-e\quad(i<j<k),
+\]
+where each inequality is imposed whenever its own indices exist.
+Also maintain (P), or (S) together with \eqref{tri} for residual data.
+
+For the last remaining index $l$, take one coordinate with values
+$r_l$ at $l$ and $u_i=g_{il}$ at $i<l$. These values are in $[0,r_l]$.
+Put
+\[
+ r'_i=r_i-u_i,\quad g'_{ij}=g_{ij}-\min(u_i,u_j),\quad e'=e+R_l .
+\]
+Indeed $e'\le2R_l\le R_i$ for surviving indices. The radius bounds and
+the reserve for triples follow since each subtraction is between zero
+and $R_l$. Nonnegativity of $g'_{ij}$ follows from the old reserve
+with $k=l$, since $2R_l-e\ge R_l$.
+
+In (P), subtracting $u_j$ from every earlier entry in column $j$
+preserves its order and its upper bound $r'_j$. In (S) the subtraction
+is $u_i$. The upper bound is precisely $u_j-u_i\le r_j-g_{ij}$,
+by \eqref{tri}. Each difference $g_{jk}-g_{ik}$ with $i<j<k<l$
+decreases by $u_j-u_i$; by (S) it remains nonnegative. Its order
+across $k$ is unchanged, and the right side of \eqref{tri} decreases
+by the same amount. This proves all invariants.
+Extend each later coordinate by zero at already deleted points.
+The formula for the subtracted minima accounts for every pair,
+including those incident to the deleted point.
+\end{proof}
+
+\section{Thinning a sequence of scales}
+We use the elementary monotone subsequence principle: any $s$ real
+numbers contain a weakly monotone subsequence of length at least
+$\sqrt{s}$. Indeed, the lengths of the longest increasing and
+nonincreasing subsequences ending at each position give distinct pairs.
+The same argument works for any totally ordered set.
+
+\begin{proposition}\label{thin}
+Let $m\ge2$, $p=m^4+1$. Define integers $b_p=1$ and
+$b_j=1+b_{j+1}^{2^{j-1}}$ for $1\le j<p$. Suppose that $b_1$
+points are ordered so that for every triple in that order,
+\begin{equation}\label{lac}
+ d(x_i,x_k)\ge 2m\,d(x_j,x_k)\qquad(i<j<k).
+\end{equation}
+Then some $m$ of the points embed isometrically into $\ellone$.
+\end{proposition}
+\begin{proof}
+Select $p$ points in order. At stage $j$ take the first of the
+at least $b_j$ candidates and, for each previously selected $i<j$,
+thin the tail to a monotone subsequence of the scalar profile
+\[
+ k\longmapsto d(x_i,x_k)-d(x_j,x_k).
+\]
+Here and below we relabel selected points in order. The $j-1$
+successive square roots leave at least $b_{j+1}$ candidates if $j<p$.
+Each earlier monotonicity persists. Use the last selected point as $z$.
+For each $i<j$ among the other $p-1$ points,
+\[
+ 2(G_{jk}-G_{ik})=
+ [d(x_i,x_k)-d(x_j,x_k)]-[d(x_i,z)-d(x_j,z)] .
+\]
+Thus as $k$ runs over later nonroot points the differences have one
+weak sign and their absolute values are nonincreasing: the subtracted
+term is the final value of the monotone profile.
+
+To handle ties, give row $i$ a key consisting of its entries $G_{ik}$
+in \emph{decreasing} order of $k=p-1,\ldots,1$, using zero for $k\le i$,
+and append $i$ as a tie breaker. Compare keys lexicographically.
+Whenever two rows differ on a shared later column, their first
+difference is on such a column and has the same sign as every
+nonzero shared difference. Otherwise there is no constraint.
+A monotone subsequence of keys of length $m^2$ therefore satisfies
+(P) or (S), the difference condition in (S) following from the
+absolute-value monotonicity. Retain the original root throughout.
+
+Color $i<j$ rich if $G_{ij}\ge R_j/m$, and poor otherwise.
+In case (P) rich predecessors form a prefix; in case (S) poor
+predecessors form a prefix. Call the prefix color red. If $i<j<k$
+and $jk$ is red then $ik$ is red. Hence every increasing red path
+is a clique. If no such path has $m$ vertices, classifying vertices
+by the longest red path ending there gives at most $m-1$ classes,
+each with no red edge. One has at least $m$ vertices.
+This produces $m$ points of a single color in either case.
+
+By \eqref{lac} with $x_k=z$, the radii satisfy $R_i\ge2mR_j$ for
+$i<j$. For a poor clique apply Lemma~\ref{small}. For a rich clique,
+$G_{ij}\ge R_j/m\ge2R_k$ for every triple, so Lemma~\ref{big}
+applies. Both arguments preserve the actual distances.
+\end{proof}
+
+\section{All finite metrics}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Put $A=10m$, $q=Am$, $H=q^{qm+2}$ and $L=b_1$. We show that
+$n\ge H^L$ suffices.
+In a $q$-coloring of the pairs of $H$ points there is a monochromatic
+$m$-set. Indeed, repeatedly keep one point and restrict the
+remaining candidates to a largest color class of its incident edges.
+If the candidate count is $s$, at least $(s-1)/q$ remain.
+Starting with $H$, one can do this $qm$ times with a nonempty tail
+(the loss from the subtractions is at most $1/(q-1)$ after division).
+Among the chosen points at least $m$ have the same retained color.
+
+In a current set of diameter $\Delta>0$ choose a maximal set of
+points mutually more than $\Delta/A$ apart. If there are at least
+$H$, divide $(0,\Delta]$ into $q$ equal intervals, open on the left.
+Color pairs by interval. The resulting $m$ points have distances in
+$[D-t,D]$ with $t=\Delta/q$ and $D\ge\Delta/A=mt$.
+The consequence of Lemma~\ref{small} finishes this case.
+
+Otherwise the closed balls of radius $\Delta/A$ about the chosen
+centers cover the current set. Retain a ball containing at least
+a $1/H$ fraction, intersected with the current set. Record a diameter
+endpoint at distance at least $\Delta/2$ from its center and continue
+inside the retained set. The recorded point lies outside that set;
+its distance to every later point is at least $\Delta/2-\Delta/A$,
+and any two later points are at distance at most $2\Delta/A$.
+Their ratio is at least $(A-2)/4\ge 2m$. Unless an interval case
+terminates the argument, there are enough points to record $L$
+successive points, which satisfy \eqref{lac}. Apply Proposition~\ref{thin}.
+
+For clarity use base-two logarithms. With $a_j=1+\log b_j$,
+$a_j\le 2+2^{j-1}\log b_{j+1}\le 2^j a_{j+1}$.
+Thus $\log L\le 2^{p(p-1)/2}$, while
+$\log H=O(m^3\log m)$. Consequently
+$\log\log\log(H^L)=\log(\log L+\log\log H)=O(m^8)$.
+Choosing $m$ as the integer part of a sufficiently small constant
+times $(\log\log\log n)^{1/8}$ proves the claim.
+\end{proof}
+
+\begin{proof}[Comparison upper bound]
+Give each unordered pair distance one or two independently with equal
+probabilities. Every outcome is a metric. On five points with weights
+$b=(1,1,1,-1,-1)$ any $\ellone$ metric satisfies
+$\sum_{i<j} b_i b_j d_{ij}\le0$. For a cut the sum is $s(1-s)$
+where $s$ is the integer sum of weights on one side. Each real
+coordinate is a nonnegative combination of cuts by sorting its five
+values and taking the successive gaps. Summation is valid also for
+infinitely many coordinates by absolute convergence.
+Distances two inside the two parts and one across give $8-6=2$,
+a contradiction.
+
+In any fixed $k$-set, $k\ge5$, greedily pack five-sets sharing no
+pair. Each selection rules out at most $10\binom{k-2}3$ candidates,
+so there are at least $k(k-1)/200$ selections. On each use one
+prescribed partition. Its obstruction occurs with probability
+$2^{-10}$ independently of the others. The expected number of
+embeddable $k$-sets is at most
+$n^k\exp(-2^{-10}k(k-1)/200)$, less than one for
+$k=\lceil C'\log n\rceil$ with $C'$ sufficiently large.
+\end{proof}
+
+\section{Verification and scope}
+The Lean theorem \texttt{Atlas.isometric\_ramsey} states that for
+every $m$ there is an $N$ such that for all $n\ge N$ and every real
+metric on indices below $n$, there are $m$ distinct indices and a
+finite array of real coordinates realizing all pair distances by sums
+of absolute differences. Its proof does not use the quantitative
+thinning estimate. Here is a guide to the alternative extraction.
+\begin{enumerate}
+\item \texttt{Thin.lean} proves finite two-color Ramsey thinning
+by induction through links, using separate red and blue targets.
+\texttt{Key.lean} homogenizes the comparisons
+$d_{ij}\ge Kd_{jk}$ and $d_{jk}\ge Kd_{ij}$ on increasing triples,
+$K=2m+3$. If one holds, reverse the order if necessary.
+\item If neither holds, append two reserved indices $u<v$ after the
+working prefix. Comparing $ij$ to $ju$ and then to $uv$ bounds every
+working distance between $d_{uv}/K^2$ and $K^2d_{uv}$.
+\texttt{Bands.lean} uses finite pair thinning on intervals of width
+$d_{uv}/(K^2(m+1))$.
+\item In the decreasing case \texttt{Metric.lean} homogenizes on
+$i<j<k<l$ the two tests
+\[
+ d_{ik}+d_{jl}\le d_{il}+d_{jk},\qquad
+ (d_{il}+d_{jl}-d_{ij})/2\ge2d_{kl}.
+\]
+Reserve the last two points as sentinel and root. The first test
+with root gives the column order, and without root gives the required
+difference condition when the test is false. The second gives the
+reserve or, with $k$ the sentinel, a uniform small bound twice its
+radius. The latter times $m$ is at most every working radius by
+the triangle inequality and the triple comparison.
+\item \texttt{Blocks.lean} constructs actual coordinates. Its small
+case uses a uniform bound $t$ with $mt\le r_i$; its large case tracks
+the depleted budgets of Lemma~\ref{big}.
+\end{enumerate}
+The numerical rate, dimension bound, comparison upper bound and
+historical statements are not formalized. The code verifies
+unboundedness, not an exact formula. No claim of priority is intended.
+
+\begin{thebibliography}{9}
+\bibitem{ann}
+Y. Bartal, N. Linial, M. Mendel and A. Naor,
+On metric Ramsey-type phenomena,
+\emph{Ann. of Math.} (2) \textbf{162} (2005), 643--709.
+DOI: 10.4007/annals.2005.162.643.
+\bibitem{dcg}
+Y. Bartal, N. Linial, M. Mendel and A. Naor,
+Some low distortion metric Ramsey problems,
+\emph{Discrete Comput. Geom.} \textbf{33} (2005), 27--41.
+DOI: 10.1007/s00454-004-1100-z.
+See also the authors' manuscript, arXiv:math/0406358,
+Theorems 3 and 4 and the paragraph following Theorem 4.
+\end{thebibliography}
+\end{document}

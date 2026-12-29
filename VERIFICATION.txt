@@ -1,0 +1,23 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+structure Atlas.Metric (N : ℕ) (d : A) : Prop
+number of parameters: 2
+fields:
+  Atlas.Metric.refl : ∀ i < N, d i i = 0
+  Atlas.Metric.pos : ∀ (i j : ℕ), i < N → j < N → i ≠ j → 0 < d i j
+  Atlas.Metric.symm : ∀ (i j : ℕ), i < N → j < N → d i j = d j i
+  Atlas.Metric.tri : ∀ (i j k : ℕ), i < N → j < N → k < N → d i k ≤ d i j + d j k
+constructor:
+  Atlas.Metric.mk {N : ℕ} {d : A} (refl : ∀ i < N, d i i = 0) (pos : ∀ (i j : ℕ), i < N → j < N → i ≠ j → 0 < d i j)
+    (symm : ∀ (i j : ℕ), i < N → j < N → d i j = d j i)
+    (tri : ∀ (i j k : ℕ), i < N → j < N → k < N → d i k ≤ d i j + d j k) : Metric N d
+def Atlas.Iso : ℕ → ℕ → A → Prop :=
+fun m N d =>
+  ∃ x p f, (∀ i < m, x i < N) ∧ ∀ (i j : ℕ), i < j → j < m → x i ≠ x j ∧ ∑ a ∈ range p, |f i a - f j a| = d (x i) (x j)
+'Atlas.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atlas.isometric_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
