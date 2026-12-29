@@ -1,5 +1,7 @@
 # Unbounded isometric Ramsey numbers for ℓ₁
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25740629)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Bartal–Linial–Mendel–Naor, p. 648, after Theorem 1.8](https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n2-p02.pdf#page=6). Every sufficiently large finite metric has an isometric ℓ₁ subset of any prescribed size. The paper gives a lower bound of order (log log log n)^(1/8); the sharp growth rate is not determined.
